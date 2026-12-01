@@ -1,5 +1,17 @@
 [
   {
+    "id": "custom-1796090439534",
+    "kanji": "に関して",
+    "hiragana": "にかんして",
+    "romaji": "ni kanshite",
+    "meaning": "Mengenai, tentang",
+    "category": "Bisnis & Kerja",
+    "exampleJp": "",
+    "exampleId": "",
+    "favorite": false,
+    "createdAt": 1796090439534
+  },
+  {
     "id": "sami-0001",
     "kanji": "アース線",
     "hiragana": "あーすせん",
@@ -13261,8 +13273,8 @@
   },
   {
     "id": "sami-1106",
-    "kanji": "電線突っ張り",
-    "hiragana": "でんせんつっぱり",
+    "kanji": "突っ張り",
+    "hiragana": "つっぱり",
     "romaji": "tsuppari",
     "meaning": "Circuit tegang",
     "category": "Bisnis & Kerja",
