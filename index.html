@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOTOBA // NEXUS — Kamus Kosakata Bahasa Jepang (SAMI Edition)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #060913;
+    --bg-card: rgba(16, 23, 42, 0.72);
+    --bg-card-hover: rgba(24, 34, 62, 0.88);
+    --border-glass: rgba(148, 163, 184, 0.16);
+    --neon-cyan: #00f0ff;
+    --neon-purple: #a855f7;
+    --neon-pink: #ec4899;
+    --neon-emerald: #10b981;
+    --neon-amber: #f59e0b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+    background-color: var(--bg-dark);
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(0, 240, 255, 0.12) 0%, transparent 38%),
+      radial-gradient(circle at 88% 15%, rgba(168, 85, 247, 0.14) 0%, transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(236, 72, 153, 0.10) 0%, transparent 45%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  .jp { font-family: 'Noto Sans JP', sans-serif; }
+
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    margin-bottom: 24px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 22px;
+    color: #060913;
+    box-shadow: 0 0 24px rgba(0, 240, 255, 0.45);
+  }
+
+  .brand h1 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, #ffffff, var(--neon-cyan), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .brand p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn {
+    border: 1px solid var(--border-glass);
+    background: rgba(30, 41, 59, 0.75);
+    color: var(--text-main);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.25);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+    color: #050811;
+    border: none;
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 22px rgba(168, 85, 247, 0.5);
+  }
+
+  .btn-danger {
+    border-color: rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+  }
+
+  .btn-danger:hover {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
+  }
+
+  /* Search & Filter Panel */
+  .controls-panel {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 260px;
+    position: relative;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 14px 44px 14px 18px;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    background: rgba(9, 14, 28, 0.85);
+    color: var(--text-main);
+    font-size: 0.98rem;
+    outline: none;
+    transition: 0.2s;
+  }
+
+  .search-box input:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.22);
+  }
+
+  .clear-search {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: none;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-glass);
+    background: rgba(15, 23, 42, 0.65);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .chip:hover {
+    color: var(--text-main);
+    border-color: rgba(168, 85, 247, 0.5);
+  }
+
+  .chip.active {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(168, 85, 247, 0.28));
+    border-color: var(--neon-cyan);
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+  }
+
+  .stats-pill {
+    font-size: 0.82rem;
+    color: var(--neon-cyan);
+    background: rgba(0, 240, 255, 0.08);
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  /* Grid */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+    gap: 16px;
+  }
+
+  .vocab-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 18px;
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .vocab-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .vocab-card:hover {
+    transform: translateY(-3px);
+    background: var(--bg-card-hover);
+    border-color: rgba(0, 240, 255, 0.45);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(0, 240, 255, 0.14);
+  }
+
+  .vocab-card:hover::before { opacity: 1; }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .cat-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(168, 85, 247, 0.18);
+    color: #d8b4fe;
+    border: 1px solid rgba(168, 85, 247, 0.35);
+  }
+
+  .fav-btn {
+    background: none;
+    border: none;
+    font-size: 1.15rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: transform 0.15s;
+    z-index: 2;
+  }
+
+  .fav-btn.active { color: var(--neon-amber); text-shadow: 0 0 10px rgba(245, 158, 11, 0.6); }
+  .fav-btn:hover { transform: scale(1.2); }
+
+  .card-hiragana {
+    font-size: 0.85rem;
+    color: var(--neon-cyan);
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .card-kanji {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 4px;
+    word-break: break-word;
+  }
+
+  .card-romaji {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .card-meaning {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    padding-top: 10px;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+  }
+
+  /* Pagination */
+  .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 6, 16, 0.82);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-box {
+    width: 100%;
+    max-width: 580px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #0d1426;
+    border: 1px solid rgba(0, 240, 255, 0.35);
+    border-radius: 22px;
+    padding: 26px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(168, 85, 247, 0.25);
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid var(--border-glass);
+    color: var(--text-main);
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.1rem;
+  }
+
+  .detail-ruby {
+    text-align: center;
+    padding: 18px;
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.08), rgba(168, 85, 247, 0.12));
+    border: 1px solid rgba(0, 240, 255, 0.22);
+    border-radius: 16px;
+    margin: 12px 0 18px;
+  }
+
+  ruby {
+    font-size: 2.35rem;
+    font-weight: 900;
+    color: #fff;
+  }
+
+  rt {
+    font-size: 0.95rem;
+    color: var(--neon-cyan);
+    font-weight: 600;
+  }
+
+  .detail-romaji {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    margin-top: 6px;
+  }
+
+  .detail-section {
+    margin-bottom: 16px;
+  }
+
+  .detail-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--neon-purple);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .detail-meaning {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .example-box {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border-glass);
+    border-radius: 14px;
+    padding: 14px;
+  }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+  }
+
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-glass);
+    background: rgba(6, 9, 19, 0.9);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.92rem;
+    outline: none;
+  }
+
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--neon-cyan);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: linear-gradient(135deg, #0f172a, #1e1b4b);
+    border: 1px solid var(--neon-cyan);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    transform: translateY(120px);
+    opacity: 0;
+    transition: all 0.25s ease;
+    z-index: 200;
+  }
+
+  .toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 56px 20px;
+    background: var(--bg-card);
+    border: 1px dashed var(--border-glass);
+    border-radius: 20px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="brand">
+      <div class="brand-badge jp">辞</div>
+      <div>
+        <h1>KOTOBA // NEXUS</h1>
+        <p>Kamus Kosakata Jepang — Dimuat Otomatis dari kosakata.json</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" onclick="openFormModal()">+ Tambah Kosakata</button>
+      <button class="btn" onclick="exportJSON()">⬇ Export JSON</button>
+      <button class="btn" onclick="document.getElementById('importFile').click()">⬆ Import JSON</button>
+      <button class="btn btn-danger" onclick="resetToDefault()">↺ Muat Ulang kosakata.json</button>
+      <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importJSON(event)">
+    </div>
+  </header>
+
+  <section class="controls-panel">
+    <div class="search-row">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Cari Kanji (圧着), Hiragana (あっちゃく), Romaji (acchaku), atau Arti (crimping)..." oninput="handleSearch()">
+        <button class="clear-search" id="clearSearchBtn" onclick="clearSearch()">✕</button>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <div class="chips" id="categoryChips">
+        <button class="chip active" data-cat="Semua" onclick="setCategory('Semua')">Semua</button>
+        <button class="chip" data-cat="Favorit" onclick="setCategory('Favorit')">★ Favorit</button>
+        <button class="chip" data-cat="Bisnis & Kerja" onclick="setCategory('Bisnis & Kerja')">Bisnis & Kerja</button>
+        <button class="chip" data-cat="Kata Benda" onclick="setCategory('Kata Benda')">Kata Benda</button>
+        <button class="chip" data-cat="Kata Kerja" onclick="setCategory('Kata Kerja')">Kata Kerja</button>
+        <button class="chip" data-cat="Kata Sifat" onclick="setCategory('Kata Sifat')">Kata Sifat</button>
+        <button class="chip" data-cat="Sehari-hari" onclick="setCategory('Sehari-hari')">Sehari-hari</button>
+      </div>
+      <div class="stats-pill" id="statsPill">Memuat kosakata.json...</div>
+    </div>
+  </section>
+
+  <main class="vocab-grid" id="vocabGrid">
+    <div class="empty-state">
+      <h3>Memuat kosakata.json...</h3>
+      <p>Sedang mengambil data kosakata dari repositori.</p>
+    </div>
+  </main>
+
+  <div class="pagination" id="paginationControls"></div>
+</div>
+
+<!-- Detail Modal -->
+<div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeDetailModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeDetailModal()">✕</button>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <span class="cat-tag" id="detailCat">Kategori</span>
+      <button class="fav-btn" id="detailFavBtn" onclick="toggleFavoriteFromDetail()">★</button>
+    </div>
+
+    <div class="detail-ruby">
+      <ruby class="jp"><span id="detailKanji"></span><rt id="detailHiragana"></rt></ruby>
+      <div class="detail-romaji" id="detailRomaji"></div>
+      <div style="margin-top:12px;">
+        <button class="btn" onclick="speakJapanese(currentDetailItem?.hiragana || currentDetailItem?.kanji)">🔊 Dengarkan Pengucapan</button>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-label">Arti Bahasa Indonesia</div>
+      <div class="detail-meaning" id="detailMeaning"></div>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-label">Contoh Kalimat</div>
+      <div class="example-box">
+        <div class="jp" id="detailExJp" style="font-size:1.05rem; font-weight:600; color:#fff; margin-bottom:4px;"></div>
+        <div id="detailExId" style="font-size:0.88rem; color:var(--text-muted); margin-bottom:10px;"></div>
+        <button class="btn" id="speakExBtn" onclick="speakJapanese(currentDetailItem?.exampleJp)">🔊 Putar Kalimat</button>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+      <button class="btn" onclick="editCurrentDetail()">✎ Edit Kosakata</button>
+      <button class="btn btn-danger" onclick="deleteCurrentDetail()">🗑 Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Form Modal -->
+<div class="modal-backdrop" id="formModal" onclick="if(event.target===this) closeFormModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeFormModal()">✕</button>
+    <h2 id="formModalTitle" style="margin-bottom:16px; font-size:1.25rem;">Tambah Kosakata Baru</h2>
+    <form id="vocabForm" onsubmit="saveVocab(event)">
+      <input type="hidden" id="editId">
+      <div class="form-group">
+        <label>Kanji / Katakana *</label>
+        <input type="text" id="inputKanji" class="jp" required placeholder="Contoh: 圧着 atau アース線">
+      </div>
+      <div class="form-group">
+        <label>Cara Baca (Hiragana) *</label>
+        <input type="text" id="inputHiragana" class="jp" required placeholder="Contoh: あっちゃく">
+      </div>
+      <div class="form-group">
+        <label>Romaji</label>
+        <input type="text" id="inputRomaji" placeholder="Contoh: acchaku">
+      </div>
+      <div class="form-group">
+        <label>Arti Bahasa Indonesia *</label>
+        <input type="text" id="inputMeaning" required placeholder="Contoh: crimping">
+      </div>
+      <div class="form-group">
+        <label>Kategori</label>
+        <select id="inputCategory">
+          <option value="Bisnis & Kerja">Bisnis & Kerja</option>
+          <option value="Kata Benda">Kata Benda</option>
+          <option value="Kata Kerja">Kata Kerja</option>
+          <option value="Kata Sifat">Kata Sifat</option>
+          <option value="Sehari-hari">Sehari-hari</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Contoh Kalimat (Jepang)</label>
+        <textarea id="inputExJp" class="jp" rows="2" placeholder="Contoh: 端子の圧着を確認してください。"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Terjemahan Contoh Kalimat (Indonesia)</label>
+        <textarea id="inputExId" rows="2" placeholder="Contoh: Tolong periksa crimping terminalnya."></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
+        <button type="button" class="btn" onclick="closeFormModal()">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Kosakata</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'kotoba_nexus_sami_v1';
+const JSON_URL = new URL('./kosakata.json', window.location.href).href;
+const PAGE_SIZE = 48;
+
+let vocabData = [];
+let currentCategory = 'Semua';
+let searchQuery = '';
+let currentPage = 1;
+let currentDetailItem = null;
+
+async function fetchKosakataJson() {
+  const response = await fetch(JSON_URL, { cache: 'no-store' });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status} saat mengambil kosakata.json`);
+  }
+  const rawText = await response.text();
+  const cleanText = rawText.replace(/^\uFEFF/, '').trim();
+  const parsed = JSON.parse(cleanText);
+  const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.data) ? parsed.data : null);
+  if (!list) {
+    throw new Error('Format kosakata.json harus berupa array objek atau { "data": [...] }.');
+  }
+  const normalized = list
+    .map((item, i) => normalizeItem(item, i))
+    .filter(x => x.meaning !== '-' || x.kanji !== '-');
+  if (normalized.length === 0) {
+    throw new Error('File kosakata.json kosong atau tidak memiliki item valid.');
+  }
+  return normalized;
+}
+
+async function init() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        vocabData = parsed.map((item, i) => normalizeItem(item, i));
+        render();
+        return;
+      }
+    }
+  } catch (e) {
+    console.warn('Gagal membaca cache lokal, mengambil dari kosakata.json:', e);
+  }
+
+  await loadFromJsonFile(false);
+}
+
+async function loadFromJsonFile(showFeedback = true) {
+  document.getElementById('statsPill').textContent = 'Memuat kosakata.json...';
+  try {
+    vocabData = await fetchKosakataJson();
+    persistData();
+    currentPage = 1;
+    render();
+    if (showFeedback) {
+      showToast(`Berhasil memuat ${vocabData.length} kosakata dari kosakata.json.`);
+    }
+  } catch (err) {
+    console.error('Gagal memuat kosakata.json:', err);
+    vocabData = [];
+    document.getElementById('statsPill').textContent = 'Gagal memuat kosakata.json';
+    document.getElementById('vocabGrid').innerHTML = `
+      <div class="empty-state">
+        <h3>Gagal memuat kosakata.json</h3>
+        <p>${escapeHtml(err.message)} — Pastikan file <code>kosakata.json</code> berada di folder yang sama dengan file HTML ini di GitHub Pages.</p>
+      </div>
+    `;
+    document.getElementById('paginationControls').innerHTML = '';
+    if (showFeedback) {
+      showToast('Gagal memuat kosakata.json.');
+    }
+  }
+}
+
+function persistData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(vocabData));
+  } catch (e) {
+    showToast('Penyimpanan penuh, perubahan aktif di sesi ini.');
+  }
+}
+
+function normalizeItem(raw, idx) {
+  const kanji = String(raw.kanji ?? raw.kata ?? raw.word ?? raw.hiragana ?? '').trim();
+  const hiragana = String(raw.hiragana ?? raw.reading ?? raw.kana ?? kanji).trim();
+  const romaji = String(raw.romaji ?? raw.romawi ?? '').trim();
+  const meaning = String(raw.meaning ?? raw.arti ?? raw.indonesia ?? '').trim();
+  return {
+    id: raw.id ? String(raw.id) : 'item-' + Date.now() + '-' + idx,
+    kanji: kanji || hiragana || romaji || '-',
+    hiragana: hiragana || kanji || romaji || '-',
+    romaji: romaji,
+    meaning: meaning || '-',
+    category: raw.category || 'Bisnis & Kerja',
+    exampleJp: String(raw.exampleJp ?? raw.contohJp ?? '').trim(),
+    exampleId: String(raw.exampleId ?? raw.contohId ?? '').trim(),
+    favorite: Boolean(raw.favorite),
+    createdAt: Number(raw.createdAt) || (Date.now() + idx)
+  };
+}
+
+function getFilteredData() {
+  const q = searchQuery.toLowerCase().trim();
+  return vocabData.filter(item => {
+    if (currentCategory === 'Favorit' && !item.favorite) return false;
+    if (currentCategory !== 'Semua' && currentCategory !== 'Favorit' && item.category !== currentCategory) return false;
+    if (!q) return true;
+    return (
+      (item.kanji && item.kanji.toLowerCase().includes(q)) ||
+      (item.hiragana && item.hiragana.toLowerCase().includes(q)) ||
+      (item.romaji && item.romaji.toLowerCase().includes(q)) ||
+      (item.meaning && item.meaning.toLowerCase().includes(q))
+    );
+  });
+}
+
+function render() {
+  const filtered = getFilteredData();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  if (currentPage > totalPages) currentPage = totalPages;
+
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+  document.getElementById('statsPill').textContent =
+    `Menampilkan ${filtered.length} dari ${vocabData.length} kosakata`;
+
+  const grid = document.getElementById('vocabGrid');
+  if (pageItems.length === 0) {
+    grid.innerHTML = `<div class="empty-state"><h3>Tidak ada kosakata ditemukan</h3><p>Coba kata kunci lain atau tambahkan kosakata baru.</p></div>`;
+    document.getElementById('paginationControls').innerHTML = '';
+    return;
+  }
+
+  grid.innerHTML = pageItems.map(item => `
+    <div class="vocab-card" onclick="openDetailModal('${escapeAttr(item.id)}')">
+      <div>
+        <div class="card-top">
+          <span class="cat-tag">${escapeHtml(item.category)}</span>
+          <button class="fav-btn ${item.favorite ? 'active' : ''}" onclick="event.stopPropagation(); toggleFavorite('${escapeAttr(item.id)}')" title="Favorit">★</button>
+        </div>
+        <div class="card-hiragana jp">${escapeHtml(item.hiragana)}</div>
+        <div class="card-kanji jp">${escapeHtml(item.kanji)}</div>
+        ${item.romaji ? `<div class="card-romaji">${escapeHtml(item.romaji)}</div>` : ''}
+      </div>
+      <div class="card-meaning">${escapeHtml(item.meaning)}</div>
+    </div>
+  `).join('');
+
+  renderPagination(totalPages);
+}
+
+function renderPagination(totalPages) {
+  const container = document.getElementById('paginationControls');
+  if (totalPages <= 1) {
+    container.innerHTML = '';
+    return;
+  }
+  container.innerHTML = `
+    <button class="btn" ${currentPage === 1 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''} onclick="changePage(${currentPage - 1})">← Sebelumnya</button>
+    <span style="font-size:0.88rem; color:var(--text-muted); font-weight:600;">Halaman ${currentPage} / ${totalPages}</span>
+    <button class="btn" ${currentPage === totalPages ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''} onclick="changePage(${currentPage + 1})">Berikutnya →</button>
+  `;
+}
+
+function changePage(page) {
+  currentPage = page;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function handleSearch() {
+  const input = document.getElementById('searchInput');
+  searchQuery = input.value;
+  document.getElementById('clearSearchBtn').style.display = searchQuery ? 'block' : 'none';
+  currentPage = 1;
+  render();
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  handleSearch();
+}
+
+function setCategory(cat) {
+  currentCategory = cat;
+  currentPage = 1;
+  document.querySelectorAll('.chip').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.cat === cat);
+  });
+  render();
+}
+
+function toggleFavorite(id) {
+  const item = vocabData.find(x => x.id === id);
+  if (!item) return;
+  item.favorite = !item.favorite;
+  persistData();
+  render();
+  if (currentDetailItem && currentDetailItem.id === id) {
+    document.getElementById('detailFavBtn').classList.toggle('active', item.favorite);
+  }
+}
+
+function openDetailModal(id) {
+  const item = vocabData.find(x => x.id === id);
+  if (!item) return;
+  currentDetailItem = item;
+  document.getElementById('detailCat').textContent = item.category;
+  document.getElementById('detailFavBtn').classList.toggle('active', item.favorite);
+  document.getElementById('detailKanji').textContent = item.kanji;
+  document.getElementById('detailHiragana').textContent = item.hiragana !== item.kanji ? item.hiragana : '';
+  document.getElementById('detailRomaji').textContent = item.romaji ? `[ ${item.romaji} ]` : '';
+  document.getElementById('detailMeaning').textContent = item.meaning;
+
+  const exJpEl = document.getElementById('detailExJp');
+  const exIdEl = document.getElementById('detailExId');
+  const speakBtn = document.getElementById('speakExBtn');
+  if (item.exampleJp) {
+    exJpEl.textContent = item.exampleJp;
+    exIdEl.textContent = item.exampleId || '';
+    speakBtn.style.display = 'inline-flex';
+  } else {
+    exJpEl.textContent = 'Belum ada contoh kalimat.';
+    exIdEl.textContent = 'Klik "Edit Kosakata" untuk menambahkan contoh kalimat.';
+    speakBtn.style.display = 'none';
+  }
+  document.getElementById('detailModal').classList.add('open');
+}
+
+function closeDetailModal() {
+  document.getElementById('detailModal').classList.remove('open');
+}
+
+function toggleFavoriteFromDetail() {
+  if (currentDetailItem) toggleFavorite(currentDetailItem.id);
+}
+
+function editCurrentDetail() {
+  if (!currentDetailItem) return;
+  const item = currentDetailItem;
+  closeDetailModal();
+  openFormModal(item);
+}
+
+function deleteCurrentDetail() {
+  if (!currentDetailItem) return;
+  if (!confirm(`Hapus kosakata "${currentDetailItem.kanji}"?`)) return;
+  vocabData = vocabData.filter(x => x.id !== currentDetailItem.id);
+  persistData();
+  closeDetailModal();
+  render();
+  showToast('Kosakata berhasil dihapus.');
+}
+
+function openFormModal(item = null) {
+  document.getElementById('vocabForm').reset();
+  if (item) {
+    document.getElementById('formModalTitle').textContent = 'Edit Kosakata';
+    document.getElementById('editId').value = item.id;
+    document.getElementById('inputKanji').value = item.kanji;
+    document.getElementById('inputHiragana').value = item.hiragana;
+    document.getElementById('inputRomaji').value = item.romaji;
+    document.getElementById('inputMeaning').value = item.meaning;
+    document.getElementById('inputCategory').value = item.category;
+    document.getElementById('inputExJp').value = item.exampleJp;
+    document.getElementById('inputExId').value = item.exampleId;
+  } else {
+    document.getElementById('formModalTitle').textContent = 'Tambah Kosakata Baru';
+    document.getElementById('editId').value = '';
+  }
+  document.getElementById('formModal').classList.add('open');
+}
+
+function closeFormModal() {
+  document.getElementById('formModal').classList.remove('open');
+}
+
+function saveVocab(e) {
+  e.preventDefault();
+  const editId = document.getElementById('editId').value;
+  const entry = {
+    id: editId || ('custom-' + Date.now()),
+    kanji: document.getElementById('inputKanji').value.trim(),
+    hiragana: document.getElementById('inputHiragana').value.trim(),
+    romaji: document.getElementById('inputRomaji').value.trim(),
+    meaning: document.getElementById('inputMeaning').value.trim(),
+    category: document.getElementById('inputCategory').value,
+    exampleJp: document.getElementById('inputExJp').value.trim(),
+    exampleId: document.getElementById('inputExId').value.trim(),
+    favorite: false,
+    createdAt: Date.now()
+  };
+
+  if (editId) {
+    const idx = vocabData.findIndex(x => x.id === editId);
+    if (idx !== -1) {
+      entry.favorite = vocabData[idx].favorite;
+      entry.createdAt = vocabData[idx].createdAt;
+      vocabData[idx] = entry;
+    }
+    showToast('Kosakata berhasil diperbarui!');
+  } else {
+    vocabData.unshift(entry);
+    showToast('Kosakata baru ditambahkan!');
+  }
+
+  persistData();
+  closeFormModal();
+  render();
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(vocabData, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `kamus-jepang-sami-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast(`Berhasil mengexport ${vocabData.length} kosakata.`);
+}
+
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const cleanText = e.target.result.replace(/^\uFEFF/, '').trim();
+      const parsed = JSON.parse(cleanText);
+      const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.data) ? parsed.data : null);
+      if (!list) throw new Error('Format JSON harus berupa array objek kosakata.');
+
+      const normalized = list.map((item, i) => normalizeItem(item, i)).filter(x => x.meaning !== '-' || x.kanji !== '-');
+      if (normalized.length === 0) throw new Error('Tidak ada data kosakata valid di dalam file.');
+
+      const replaceAll = confirm(
+        `Ditemukan ${normalized.length} kosakata.\n\nKlik OK untuk MENGGANTI seluruh data saat ini, atau klik Cancel untuk MENGGABUNGKAN dengan data yang sudah ada.`
+      );
+
+      if (replaceAll) {
+        vocabData = normalized;
+      } else {
+        const existingKeys = new Set(vocabData.map(x => `${x.kanji}|${x.hiragana}|${x.meaning}`));
+        const uniqueNew = normalized.filter(x => !existingKeys.has(`${x.kanji}|${x.hiragana}|${x.meaning}`));
+        vocabData = [...uniqueNew, ...vocabData];
+      }
+
+      persistData();
+      currentPage = 1;
+      render();
+      showToast(`Berhasil mengimpor ${normalized.length} kosakata!`);
+    } catch (err) {
+      alert('Gagal mengimpor JSON: ' + err.message);
+    } finally {
+      event.target.value = '';
+    }
+  };
+  reader.readAsText(file, 'UTF-8');
+}
+
+async function resetToDefault() {
+  if (!confirm('Muat ulang data dari file kosakata.json dan hapus perubahan lokal?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  await loadFromJsonFile(true);
+}
+
+function speakJapanese(text) {
+  if (!text || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'ja-JP';
+  utter.rate = 0.92;
+  window.speechSynthesis.speak(utter);
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function escapeAttr(str) {
+  return String(str ?? '').replace(/'/g, "\\'");
+}
+
+init();
+</script>
+</body>
+</html>
