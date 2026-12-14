@@ -1,5 +1,29 @@
 [
   {
+    "id": "custom-1796271933996",
+    "kanji": "に対して",
+    "hiragana": "にたいして",
+    "romaji": "ni taishite",
+    "meaning": "terhadap",
+    "category": "Bisnis & Kerja",
+    "exampleJp": "",
+    "exampleId": "",
+    "favorite": false,
+    "createdAt": 1796271933996
+  },
+  {
+    "id": "custom-1796271911122",
+    "kanji": "に対し",
+    "hiragana": "にたいし",
+    "romaji": "ni taishi",
+    "meaning": "tentang",
+    "category": "Bisnis & Kerja",
+    "exampleJp": "",
+    "exampleId": "",
+    "favorite": false,
+    "createdAt": 1796271911122
+  },
+  {
     "id": "custom-1796092179109",
     "kanji": "設計意図",
     "hiragana": "せっけいいと",
@@ -3172,7 +3196,7 @@
     "kanji": "ゴム栓",
     "hiragana": "ごむせん",
     "romaji": "gomusen",
-    "meaning": "penutup karet",
+    "meaning": "Seal",
     "category": "Bisnis & Kerja",
     "exampleJp": "",
     "exampleId": "",
@@ -5260,7 +5284,7 @@
     "kanji": "準完",
     "hiragana": "じゅんかん",
     "romaji": "junkan",
-    "meaning": "proses persiapan sebelum sub-assy,",
+    "meaning": "Support junkan (bahan setengah jadi)",
     "category": "Bisnis & Kerja",
     "exampleJp": "",
     "exampleId": "",
@@ -6772,7 +6796,7 @@
     "kanji": "起案",
     "hiragana": "きあん",
     "romaji": "kian",
-    "meaning": "kian , draft（data claim material scrap B/O）",
+    "meaning": "draft（data claim material scrap B/O）",
     "category": "Bisnis & Kerja",
     "exampleJp": "",
     "exampleId": "",
@@ -11578,18 +11602,6 @@
     "exampleId": "",
     "favorite": false,
     "createdAt": 1732942380948
-  },
-  {
-    "id": "sami-0950",
-    "kanji": "承認",
-    "hiragana": "しょうにん",
-    "romaji": "shounin",
-    "meaning": "approval",
-    "category": "Bisnis & Kerja",
-    "exampleJp": "",
-    "exampleId": "",
-    "favorite": false,
-    "createdAt": 1732942380949
   },
   {
     "id": "sami-0951",
